@@ -95,6 +95,7 @@ Almost 100 games are currently added/supported. See the [wiki](https://github.co
 - All Bethesda titles
 - Cyberpunk 2077
 - Baldurs Gate 3
+- Divinity: Original Sin 2 - Definitive Edition
 - Stardew Valley
 - RE Engine Titles
 - BepInEx Games
