@@ -3,6 +3,9 @@
 Releases of this fork only. Upstream's history is in `Changelog.txt`.
 Versions are `<upstream version>-plus.<N>`; N resets to 0 on each new upstream version.
 
+## 2.6.4-plus.1 (2026-12-16)
+- Added Divinity: Original Sin 2 - Definitive Edition (listed as "Divinity Original Sin 2"), including routing for Norbyte's Script Extender. Mods are enabled in the game's own Mods menu.
+
 ## 2.6.4-plus.0 (2026-12-02)
 - Merged upstream stable v2.6.4: V Rising support, restore when the original game folder is missing, MAKO v5, Steam Flatpak and native BG3 launch fixes, Filegraph case-variant mod name fix. See `Changelog.txt`.
 
