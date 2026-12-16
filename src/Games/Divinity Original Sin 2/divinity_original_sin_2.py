@@ -11,6 +11,11 @@ Mod structure:
 
 The manager does not write modsettings.lsx: enable and order the deployed
 mods in the game's own Mods menu.
+
+Norbyte's Script Extender is a single DXGI.dll that sits beside EoCApp.exe.
+The deploy pipeline gives a dxgi.dll found there a native-first Wine override.
+The author's Proton instructions also set PROTON_NO_ESYNC=1 in the Steam
+launch options, which the manager leaves to the user.
 """
 
 from pathlib import Path
@@ -88,6 +93,10 @@ class DivinityOriginalSin2(BaseGame):
     def conflict_ignore_filenames(self) -> set[str]:
         return {"info.json", "*.txt"}
 
+    @property
+    def frameworks(self) -> dict[str, str]:
+        return {"Script Extender": "DefEd/bin/DXGI.dll"}
+
     # -- Mod structure -------------------------------------------------------
 
     @property
@@ -109,6 +118,8 @@ class DivinityOriginalSin2(BaseGame):
     @property
     def custom_routing_rules(self) -> list:
         return [
+            CustomRule(rule_id="divinity_original_sin_2:script_extender",
+                       dest="DefEd/bin", filenames=["DXGI.dll"], flatten=True),
             CustomRule(rule_id="divinity_original_sin_2:public", dest="DefEd/Data",
                        folders=["Public"], flatten=True),
             # .pak files packaged under Mods/ must still reach the Documents
